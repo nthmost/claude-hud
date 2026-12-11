@@ -19,12 +19,12 @@
 
 **Old:**
 ```bash
-./run_monitor.sh --watch ~/projects ~/llm-router
+./run_hud.sh --watch ~/projects ~/llm-router
 ```
 
 **New:**
 ```bash
-./run_monitor.sh  # Automatically watches ~/.claude-hud/
+./run_hud.sh  # Automatically watches ~/.claude-hud/
 ```
 
 ### For Projects
@@ -53,7 +53,7 @@ status_file.parent.mkdir(parents=True, exist_ok=True)
 
 ## Files Updated
 
-- ✅ `monitor.py` - Changed default watch path, breadcrumb pattern matching
+- ✅ `hud.py` - Changed default watch path, breadcrumb pattern matching
 - ✅ `demo_task.py` - Updated to use centralized location
 - ✅ `~/projects/git/CLAUDE.md` - Updated instructions
 - ✅ `~/projects/git/home_assistant_AI_integration/CLAUDE.md` - Updated instructions with helper
@@ -67,7 +67,7 @@ status_file.parent.mkdir(parents=True, exist_ok=True)
 
 ## Benefits Summary
 
-- **No configuration needed** - Just run `./run_monitor.sh`
+- **No configuration needed** - Just run `./run_hud.sh`
 - **Scales better** - Can monitor 100+ projects without performance issues
 - **Cleaner** - Project directories stay clean, all breadcrumbs in one place
 - **Discoverable** - Easy to see all active tasks: `ls ~/.claude-hud/`

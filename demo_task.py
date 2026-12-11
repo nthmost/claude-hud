@@ -183,7 +183,7 @@ def main():
     print("=" * 60)
     print("\nThis script will simulate various task scenarios.")
     print("Start the monitor in another terminal to see the updates:")
-    print("  ./run_monitor.sh")
+    print("  ./run_hud.sh")
     print("\nPress Ctrl+C to stop at any time.\n")
 
     try:

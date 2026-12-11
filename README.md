@@ -35,7 +35,7 @@ A live terminal dashboard that shows what Claude Code is working on across all y
 
 1. **FIRST:** Add permissions to your project's `.clauderc` file:
    ```ini
-   # Claude monitor status updates - REQUIRED
+   # Claude HUD status updates - REQUIRED
    Read(/Users/YOUR_USERNAME/.claude-hud/**)
    Write(/Users/YOUR_USERNAME/.claude-hud/**)
    ```
@@ -57,7 +57,7 @@ Want to see what this looks like before setting up?
 ```bash
 # Terminal 1: Start the monitor
 cd /path/to/claude-hud
-./run_monitor.sh
+./run_hud.sh
 
 # Terminal 2: Run the demo
 cd /path/to/claude-hud
@@ -107,12 +107,12 @@ python3 spaceteam_demo.py
 
    **Option 1: Using the wrapper script (recommended)**
    ```bash
-   ./run_monitor.sh
+   ./run_hud.sh
    ```
 
    **Option 2: Direct Python invocation**
    ```bash
-   python3 monitor.py
+   python3 hud.py
    ```
 
 ### Create an Alias (Optional)
@@ -120,7 +120,7 @@ python3 spaceteam_demo.py
 Add to `~/.zshrc` or `~/.bashrc` (adjust path to your installation):
 
 ```bash
-alias claude-hud='/path/to/claude-hud/run_monitor.sh'
+alias claude-hud='/path/to/claude-hud/run_hud.sh'
 ```
 
 Then reload your shell:
@@ -140,7 +140,7 @@ claude-hud
 Monitor the default status file directory (`~/.claude-hud`):
 
 ```bash
-python3 /path/to/claude-hud/monitor.py
+python3 /path/to/claude-hud/hud.py
 ```
 
 ### Custom Watch Paths
@@ -148,7 +148,7 @@ python3 /path/to/claude-hud/monitor.py
 Monitor additional status file directories:
 
 ```bash
-python3 /path/to/claude-hud/monitor.py --watch ~/.claude-hud ~/custom-monitor
+python3 /path/to/claude-hud/hud.py --watch ~/.claude-hud ~/custom-monitor
 ```
 
 ### Adjust Update Interval
@@ -156,7 +156,7 @@ python3 /path/to/claude-hud/monitor.py --watch ~/.claude-hud ~/custom-monitor
 Change refresh rate (default: 2 seconds):
 
 ```bash
-python3 /path/to/claude-hud/monitor.py --interval 5.0
+python3 /path/to/claude-hud/hud.py --interval 5.0
 ```
 
 ### Custom Breadcrumb Filename
@@ -164,7 +164,7 @@ python3 /path/to/claude-hud/monitor.py --interval 5.0
 Use a different status filename:
 
 ```bash
-python3 /path/to/claude-hud/monitor.py --breadcrumb .my_task_status.json
+python3 /path/to/claude-hud/hud.py --breadcrumb .my_task_status.json
 ```
 
 ### Choose Display Size
@@ -173,16 +173,16 @@ The monitor supports 4 display sizes to fit different screen sizes:
 
 ```bash
 # Tiny mode (default) - compact with progress bar, good for small screens
-python3 /path/to/claude-hud/monitor.py --size tiny
+python3 /path/to/claude-hud/hud.py --size tiny
 
 # Small mode - clean columns without progress bar
-python3 /path/to/claude-hud/monitor.py --size small
+python3 /path/to/claude-hud/hud.py --size small
 
 # Medium mode - separate step and message columns
-python3 /path/to/claude-hud/monitor.py --size medium
+python3 /path/to/claude-hud/hud.py --size medium
 
 # Large mode - all fields including progress percentage
-python3 /path/to/claude-hud/monitor.py --size large
+python3 /path/to/claude-hud/hud.py --size large
 ```
 
 **Display Mode Comparison:**
@@ -213,7 +213,7 @@ python3 /path/to/claude-hud/monitor.py --size large
 **CRITICAL:** Add these permissions to your project's `.clauderc` file to prevent repeated permission prompts:
 
 ```ini
-# Claude monitor status updates - REQUIRED
+# Claude HUD status updates - REQUIRED
 Read(/Users/YOUR_USERNAME/.claude-hud/**)
 Write(/Users/YOUR_USERNAME/.claude-hud/**)
 ```
@@ -449,11 +449,11 @@ Keep the monitor open in a dedicated terminal:
 
 ```bash
 # In a terminal window:
-python3 /path/to/claude-hud/monitor.py
+python3 /path/to/claude-hud/hud.py
 
 # Or with tmux/screen:
 tmux new -s claude-hud
-python3 /path/to/claude-hud/monitor.py
+python3 /path/to/claude-hud/hud.py
 ```
 
 ### Filtering by Project
@@ -461,7 +461,7 @@ python3 /path/to/claude-hud/monitor.py
 Watch only specific projects:
 
 ```bash
-python3 /path/to/claude-hud/monitor.py --watch ~/projects/git/home_assistant_AI_integration
+python3 /path/to/claude-hud/hud.py --watch ~/projects/git/home_assistant_AI_integration
 ```
 
 ### Troubleshooting
@@ -485,7 +485,7 @@ python3 /path/to/claude-hud/monitor.py --watch ~/projects/git/home_assistant_AI_
 
 ```
 /path/to/claude-hud/
-├── monitor.py                    # Main monitoring script
+├── hud.py                    # Main monitoring script
 ├── README.md                     # This file
 └── CLAUDE_MD_TEMPLATE.md         # Template for project CLAUDE.md files
 

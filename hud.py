@@ -6,8 +6,8 @@ Watches for JSON breadcrumb files dropped by Claude Code sessions and displays
 their status in a live-updating terminal interface.
 
 Usage:
-    python3 monitor.py                    # Watch default locations
-    python3 monitor.py --watch ~/projects # Watch specific directory tree
+    python3 hud.py                    # Watch default locations
+    python3 hud.py --watch ~/projects # Watch specific directory tree
 """
 
 import os
@@ -112,7 +112,7 @@ class TaskStatus:
         return color_map.get(self.status, 'white')
 
 
-class ClaudeMonitor:
+class ClaudeHUD:
     """Monitors Claude task breadcrumbs across projects"""
 
     def __init__(self, watch_paths: List[Path], breadcrumb_filename: str = '.claude_task.json'):
@@ -274,7 +274,7 @@ def create_task_table(tasks: List[TaskStatus], title: str) -> Table:
     return table
 
 
-def create_summary_panel(monitor: ClaudeMonitor) -> Panel:
+def create_summary_panel(monitor: ClaudeHUD) -> Panel:
     """Create summary statistics panel"""
     total = len(monitor.tasks)
     active = len(monitor.get_active_tasks())
@@ -457,11 +457,11 @@ def create_active_tasks_large(active_tasks: List[TaskStatus]) -> Table:
     return table
 
 
-def create_display(monitor: ClaudeMonitor, size: str = "small") -> Group:
+def create_display(monitor: ClaudeHUD, size: str = "small") -> Group:
     """Create the full display layout
 
     Args:
-        monitor: ClaudeMonitor instance
+        monitor: ClaudeHUD instance
         size: Display size mode - 'tiny', 'small', 'medium', or 'large'
     """
     components = []
@@ -585,7 +585,7 @@ def main():
         console.print(f"[dim]Looking for: {args.breadcrumb}[/dim]")
         console.print(f"[dim]Display size: {args.size}[/dim]\n")
 
-    monitor = ClaudeMonitor(watch_paths, args.breadcrumb)
+    monitor = ClaudeHUD(watch_paths, args.breadcrumb)
 
     try:
         # Enter alternate screen mode (like top/htop) and clear

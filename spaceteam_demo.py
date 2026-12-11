@@ -12,8 +12,8 @@ from pathlib import Path
 from datetime import datetime, timezone
 from threading import Thread
 
-MONITOR_DIR = Path.home() / '.claude-hud'
-MONITOR_DIR.mkdir(parents=True, exist_ok=True)
+HUD_DIR = Path.home() / '.claude-hud'
+HUD_DIR.mkdir(parents=True, exist_ok=True)
 
 # ACTUAL SPACETEAM-STYLE TECHNOBABBLE
 ACTIONS = [
@@ -89,7 +89,7 @@ def update_task_status(filename, task_name, status, progress_percent=None,
     if tiny_title:
         data['tiny_title'] = tiny_title
 
-    with open(MONITOR_DIR / filename, 'w') as f:
+    with open(HUD_DIR / filename, 'w') as f:
         json.dump(data, f, indent=2)
 
 def task_control_panel_1():
@@ -445,7 +445,7 @@ if __name__ == '__main__':
     print("  • CALIBRATE HEISENBERG PAD!")
     print("\nWatch your monitor for random crises and emergencies!")
     print("\nDemo will run for ~60-90 seconds.\n")
-    print(f"Status files: {MONITOR_DIR}\n")
+    print(f"Status files: {HUD_DIR}\n")
     print("🎬 LAUNCH SEQUENCE INITIATED...\n")
     time.sleep(1)
 
@@ -476,4 +476,4 @@ if __name__ == '__main__':
     print("But everyone survived!")
     print("Achievement Unlocked: Space Heroes!\n")
     print(f"Task files will auto-clear after 30 minutes.")
-    print(f"To clean up now: rm {MONITOR_DIR}/*.json\n")
+    print(f"To clean up now: rm {HUD_DIR}/*.json\n")

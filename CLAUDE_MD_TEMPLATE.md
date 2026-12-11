@@ -11,7 +11,7 @@ Add this section to your project's `CLAUDE.md` to enable task monitoring.
 Add the following permissions to your project's `.clauderc` file:
 
 ```ini
-# Claude monitor status updates - REQUIRED for task monitoring
+# Claude HUD status updates - REQUIRED for task monitoring
 Read(/Users/YOUR_USERNAME/.claude-hud/**)
 Write(/Users/YOUR_USERNAME/.claude-hud/**)
 ```
@@ -33,7 +33,7 @@ Read(/path/to/your/project/**)
 Write(/path/to/your/project/**)
 Edit(/path/to/your/project/**)
 
-# Claude monitor status updates - REQUIRED
+# Claude HUD status updates - REQUIRED
 Read(/Users/nthmost/.claude-hud/**)
 Write(/Users/nthmost/.claude-hud/**)
 

@@ -3,12 +3,12 @@
 # Install: ln -s ~/projects/git/claude-hud/claude-hud /usr/local/bin/claude-hud
 
 # Resolve the directory this script lives in (works via symlink too)
-MONITOR_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}" 2>/dev/null || echo "${BASH_SOURCE[0]}")")" && pwd)"
-MONITOR_SCRIPT="$MONITOR_DIR/run_monitor.sh"
+HUD_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}" 2>/dev/null || echo "${BASH_SOURCE[0]}")")" && pwd)"
+HUD_SCRIPT="$HUD_DIR/run_hud.sh"
 
 # Check if the monitor script exists
-if [ ! -f "$MONITOR_SCRIPT" ]; then
-    echo "Error: Monitor script not found at $MONITOR_SCRIPT"
+if [ ! -f "$HUD_SCRIPT" ]; then
+    echo "Error: Monitor script not found at $HUD_SCRIPT"
     exit 1
 fi
 
@@ -28,4 +28,4 @@ for arg in "$@"; do
 done
 
 # Run the monitor with translated arguments
-exec "$MONITOR_SCRIPT" "${ARGS[@]}"
+exec "$HUD_SCRIPT" "${ARGS[@]}"

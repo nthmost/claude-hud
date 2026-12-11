@@ -23,4 +23,4 @@ if ! python3 -c "import rich" 2>/dev/null; then
 fi
 
 # Run the monitor
-python3 monitor.py "$@"
+python3 hud.py "$@"

@@ -13,7 +13,7 @@ Open **two terminal windows**.
 ### Terminal 1: Start the Monitor
 
 ```bash
-./run_monitor.sh
+./run_hud.sh
 ```
 
 You should see:
@@ -60,7 +60,7 @@ The monitor (if running) will automatically pick it up!
 **IMPORTANT:** First add permissions to your project's `.clauderc`:
 
 ```ini
-# Claude monitor status updates - REQUIRED
+# Claude HUD status updates - REQUIRED
 Read(/Users/YOUR_USERNAME/.claude-hud/**)
 Write(/Users/YOUR_USERNAME/.claude-hud/**)
 ```
@@ -98,17 +98,17 @@ Keep the monitor running in a dedicated terminal:
 
 ```bash
 # Option 1: Dedicated terminal window
-./run_monitor.sh
+./run_hud.sh
 
 # Option 2: tmux session (recommended)
 tmux new -s claude-hud
-./run_monitor.sh
+./run_hud.sh
 # Detach: Ctrl+B, then D
 # Reattach: tmux attach -t claude-hud
 
 # Option 3: screen session
 screen -S claude-hud
-./run_monitor.sh
+./run_hud.sh
 # Detach: Ctrl+A, then D
 # Reattach: screen -r claude-hud
 ```
@@ -121,34 +121,34 @@ Pick the mode that fits your screen:
 
 ```bash
 # Tiny (default) - compact with progress bar
-./run_monitor.sh
+./run_hud.sh
 
 # Small - clean columns, no progress bar
-./run_monitor.sh --size small
+./run_hud.sh --size small
 
 # Medium - separate step/message columns
-./run_monitor.sh --size medium
+./run_hud.sh --size medium
 
 # Large - all fields including progress %
-./run_monitor.sh --size large
+./run_hud.sh --size large
 ```
 
 ### Watching Additional Directories
 
 ```bash
-./run_monitor.sh --watch ~/.claude-hud ~/custom-monitor
+./run_hud.sh --watch ~/.claude-hud ~/custom-monitor
 ```
 
 ### Slower Updates (Less CPU)
 
 ```bash
-./run_monitor.sh --interval 5.0
+./run_hud.sh --interval 5.0
 ```
 
 ### Custom Status Directory
 
 ```bash
-./run_monitor.sh --watch ~/my-custom-status-dir
+./run_hud.sh --watch ~/my-custom-status-dir
 ```
 
 ## Python Integration
@@ -207,7 +207,7 @@ update_task_status("Training Model", "in_progress", progress_percent=45)
 
 1. **Create an alias** in `~/.zshrc` or `~/.bashrc`:
    ```bash
-   alias claude-hud='./run_monitor.sh'
+   alias claude-hud='./run_hud.sh'
    ```
 
 2. **Use tmux/screen** for persistent monitoring across SSH sessions

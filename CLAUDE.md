@@ -6,11 +6,11 @@ This is a general-purpose monitoring tool for tracking Claude Code task progress
 
 ## Key Components
 
-- **monitor.py**: Main monitoring script with Rich-based terminal UI
+- **hud.py**: Main monitoring script with Rich-based terminal UI
 - **demo_task.py**: Demo script showing example task status updates
 - **spaceteam_demo.py**: Fun Spaceteam-style chaos demo with technobabble commands
 - **CLAUDE_MD_TEMPLATE.md**: Template for integrating monitoring into other projects
-- **run_monitor.sh**: Convenience script for launching the monitor
+- **run_hud.sh**: Convenience script for launching the monitor
 - **run_demo.sh**: Script to run the demo task
 
 ## Architecture
@@ -102,13 +102,13 @@ The monitor supports 4 display size modes via `--size` argument to accommodate d
 
 ```bash
 # Using wrapper script
-/path/to/claude-hud/run_monitor.sh
+/path/to/claude-hud/run_hud.sh
 
 # Direct Python invocation
-python3 monitor.py
+python3 hud.py
 
 # With custom options
-python3 monitor.py --watch ~/.claude-hud --interval 5.0
+python3 hud.py --watch ~/.claude-hud --interval 5.0
 ```
 
 ### Command-Line Arguments
@@ -122,16 +122,16 @@ python3 monitor.py --watch ~/.claude-hud --interval 5.0
 
 ```bash
 # Tiny mode (default) - for small screens
-./run_monitor.sh
+./run_hud.sh
 
 # Small mode - clean columns without progress bar
-./run_monitor.sh --size small
+./run_hud.sh --size small
 
 # Medium mode - separate step and message columns
-./run_monitor.sh --size medium
+./run_hud.sh --size medium
 
 # Large mode - all fields including progress percentage
-./run_monitor.sh --size large
+./run_hud.sh --size large
 ```
 
 ### Creating Status Files
@@ -271,7 +271,7 @@ Run demo tasks to see the monitor in action:
 **Basic demo:**
 ```bash
 # Terminal 1: Start the monitor
-/path/to/claude-hud/run_monitor.sh
+/path/to/claude-hud/run_hud.sh
 
 # Terminal 2: Run demo task
 /path/to/claude-hud/run_demo.sh
@@ -291,10 +291,10 @@ The Spaceteam demo simulates 8 concurrent chaotic control panels with technobabb
 
 ```
 /path/to/claude-hud/
-├── monitor.py              # Main monitoring script
+├── hud.py              # Main monitoring script
 ├── demo_task.py           # Basic demo task for testing
 ├── spaceteam_demo.py      # Fun Spaceteam-style chaos demo
-├── run_monitor.sh         # Monitor launch script
+├── run_hud.sh         # Monitor launch script
 ├── run_demo.sh           # Demo task launch script
 ├── Pipfile               # Python dependencies
 ├── Pipfile.lock          # Locked dependencies
@@ -309,10 +309,10 @@ The Spaceteam demo simulates 8 concurrent chaotic control panels with technobabb
 
 To add new features or modify behavior:
 
-1. **Custom status colors**: Edit `TaskStatus.get_color()` in monitor.py:88
-2. **Custom status emojis**: Edit `TaskStatus.get_emoji()` in monitor.py:75
-3. **Table layout**: Modify `create_task_table()` in monitor.py:205
-4. **Filtering logic**: Update `get_active_tasks()` in monitor.py:154 or `get_completed_tasks()` in monitor.py:192
+1. **Custom status colors**: Edit `TaskStatus.get_color()` in hud.py:88
+2. **Custom status emojis**: Edit `TaskStatus.get_emoji()` in hud.py:75
+3. **Table layout**: Modify `create_task_table()` in hud.py:205
+4. **Filtering logic**: Update `get_active_tasks()` in hud.py:154 or `get_completed_tasks()` in hud.py:192
 5. **Task age thresholds**: Adjust timeout values in `get_active_tasks()` and `get_completed_tasks()`
    - Current: 10 min for active, 1 hour for errors, 30 min for completed
 6. **Display dimensions**: Modify column widths in `create_task_table()` for different screen sizes

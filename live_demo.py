@@ -9,8 +9,8 @@ from pathlib import Path
 from datetime import datetime, timezone
 from threading import Thread
 
-MONITOR_DIR = Path.home() / '.claude' / 'monitor'
-MONITOR_DIR.mkdir(parents=True, exist_ok=True)
+HUD_DIR = Path.home() / '.claude' / 'monitor'
+HUD_DIR.mkdir(parents=True, exist_ok=True)
 
 def update_task_status(filename, task_name, status, progress_percent=None,
                        current_step=None, message=None, needs_attention=False):
@@ -29,7 +29,7 @@ def update_task_status(filename, task_name, status, progress_percent=None,
     if needs_attention:
         data['needs_attention'] = needs_attention
 
-    with open(MONITOR_DIR / filename, 'w') as f:
+    with open(HUD_DIR / filename, 'w') as f:
         json.dump(data, f, indent=2)
 
 def task_training():
@@ -288,6 +288,6 @@ if __name__ == '__main__':
         t.join()
 
     print("\n✅ Demo complete! All tasks finished.")
-    print(f"\nTask files are in: {MONITOR_DIR}")
+    print(f"\nTask files are in: {HUD_DIR}")
     print("They will auto-clear from the monitor after 30 minutes.")
-    print(f"\nTo clean up now: rm {MONITOR_DIR}/*.json")
+    print(f"\nTo clean up now: rm {HUD_DIR}/*.json")
