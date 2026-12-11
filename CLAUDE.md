@@ -1,4 +1,4 @@
-# Claude Task Monitor
+# Claude HUD
 
 ## Project Overview
 
@@ -17,7 +17,7 @@ This is a general-purpose monitoring tool for tracking Claude Code task progress
 
 ### How It Works
 
-1. Projects drop JSON status files in `~/.claude-monitor/` using unique filenames (e.g., `project_name.json`)
+1. Projects drop JSON status files in `~/.claude-hud/` using unique filenames (e.g., `project_name.json`)
 2. **Multiple files per project:** Projects can create multiple JSON files to track parallel tasks (e.g., `project_main.json`, `project_frontend.json`, `project_backend.json`)
 3. The monitor scans this directory for `*.json` files at regular intervals (default: 2 seconds)
 4. Status information is displayed in a live-updating terminal UI
@@ -102,18 +102,18 @@ The monitor supports 4 display size modes via `--size` argument to accommodate d
 
 ```bash
 # Using wrapper script
-/path/to/claude-monitor/run_monitor.sh
+/path/to/claude-hud/run_monitor.sh
 
 # Direct Python invocation
 python3 monitor.py
 
 # With custom options
-python3 monitor.py --watch ~/.claude-monitor --interval 5.0
+python3 monitor.py --watch ~/.claude-hud --interval 5.0
 ```
 
 ### Command-Line Arguments
 
-- `--watch`: Directories to watch for status files (default: `~/.claude-monitor`)
+- `--watch`: Directories to watch for status files (default: `~/.claude-hud`)
 - `--interval`: Update interval in seconds (default: 2.0)
 - `--breadcrumb`: Filename pattern to match (default: `*.json`)
 - `--size`: Display size mode: `tiny` (default), `small`, `medium`, or `large`
@@ -138,7 +138,7 @@ python3 monitor.py --watch ~/.claude-monitor --interval 5.0
 
 When working on multi-step or long-running tasks in ANY project:
 
-1. Create/update a status file at `~/.claude-monitor/<project_name>.json`
+1. Create/update a status file at `~/.claude-hud/<project_name>.json`
 2. Use the project name as the filename (without spaces)
 3. Update the file whenever status changes significantly
 4. Set `needs_attention: true` when user input is required
@@ -208,7 +208,7 @@ When Claude Code spawns multiple sub-agents or parallelizes work, create separat
 ```python
 # Main orchestration task
 Write(
-    file_path="~/.claude-monitor/myproject_main.json",
+    file_path="~/.claude-hud/myproject_main.json",
     content=json.dumps({
         "task_name": "Orchestrating parallel build",
         "status": "in_progress",
@@ -219,7 +219,7 @@ Write(
 
 # Frontend build (sub-agent 1)
 Write(
-    file_path="~/.claude-monitor/myproject_frontend.json",
+    file_path="~/.claude-hud/myproject_frontend.json",
     content=json.dumps({
         "task_name": "Building frontend",
         "status": "in_progress",
@@ -231,7 +231,7 @@ Write(
 
 # Backend build (sub-agent 2)
 Write(
-    file_path="~/.claude-monitor/myproject_backend.json",
+    file_path="~/.claude-hud/myproject_backend.json",
     content=json.dumps({
         "task_name": "Building backend API",
         "status": "in_progress",
@@ -254,7 +254,7 @@ Write(
 ### Cleanup
 
 - Status files are automatically ignored after 24 hours
-- You can manually delete files from `~/.claude-monitor/` when tasks are complete
+- You can manually delete files from `~/.claude-hud/` when tasks are complete
 - The monitor handles missing or malformed files gracefully
 
 ## Development
@@ -271,18 +271,18 @@ Run demo tasks to see the monitor in action:
 **Basic demo:**
 ```bash
 # Terminal 1: Start the monitor
-/path/to/claude-monitor/run_monitor.sh
+/path/to/claude-hud/run_monitor.sh
 
 # Terminal 2: Run demo task
-/path/to/claude-monitor/run_demo.sh
+/path/to/claude-hud/run_demo.sh
 ```
 
 The basic demo creates a sample task that progresses through various states.
 
 **Spaceteam demo (recommended for fun!):**
 ```bash
-# Run from anywhere - it uses ~/.claude-monitor/
-python3 /path/to/claude-monitor/spaceteam_demo.py
+# Run from anywhere - it uses ~/.claude-hud/
+python3 /path/to/claude-hud/spaceteam_demo.py
 ```
 
 The Spaceteam demo simulates 8 concurrent chaotic control panels with technobabble commands like "SET FOOBAR TO 3!" and "ENGAGE QUANTUM VAPOR!" inspired by the cooperative mobile game Spaceteam. Features random crises, equipment failures, and dramatic rescues. Great for demonstrating multiple concurrent tasks and stress-testing the UI.
@@ -290,7 +290,7 @@ The Spaceteam demo simulates 8 concurrent chaotic control panels with technobabb
 ### File Structure
 
 ```
-/path/to/claude-monitor/
+/path/to/claude-hud/
 ├── monitor.py              # Main monitoring script
 ├── demo_task.py           # Basic demo task for testing
 ├── spaceteam_demo.py      # Fun Spaceteam-style chaos demo
@@ -323,12 +323,12 @@ To enable monitoring in another project:
 
 1. **FIRST:** Add permissions to that project's `.clauderc` file (see `CLAUDE_MD_TEMPLATE.md` for details)
    - **CRITICAL:** Without `.clauderc` permissions, Claude Code will repeatedly ask for permission to write status files
-   - Add: `Read(/Users/YOUR_USERNAME/.claude-monitor/**)` and `Write(/Users/YOUR_USERNAME/.claude-monitor/**)`
+   - Add: `Read(/Users/YOUR_USERNAME/.claude-hud/**)` and `Write(/Users/YOUR_USERNAME/.claude-hud/**)`
    - Replace `YOUR_USERNAME` with your actual username
    - Commit `.clauderc` to the repository so permissions persist across sessions
 2. **THEN:** Add task monitoring instructions to that project's `CLAUDE.md` (see `CLAUDE_MD_TEMPLATE.md`)
 3. Use the helper function to create/update status files
-4. Store status files in `~/.claude-monitor/<project_name>.json`
+4. Store status files in `~/.claude-hud/<project_name>.json`
 5. Run the monitor to see live updates
 
 **Why `.clauderc` is required:**
@@ -367,7 +367,7 @@ The monitor was designed with these principles:
 ## Troubleshooting
 
 **Monitor not showing tasks:**
-- Check that status files exist in `~/.claude-monitor/`
+- Check that status files exist in `~/.claude-hud/`
 - Verify JSON is valid (`python3 -m json.tool < file.json`)
 - Ensure `updated_at` timestamp is recent (within 24 hours)
 - Confirm watch path includes the directory

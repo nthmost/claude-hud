@@ -1,4 +1,4 @@
-# Claude Task Monitor Integration
+# Claude HUD Integration
 
 Add this section to your project's `CLAUDE.md` to enable task monitoring.
 
@@ -12,13 +12,13 @@ Add the following permissions to your project's `.clauderc` file:
 
 ```ini
 # Claude monitor status updates - REQUIRED for task monitoring
-Read(/Users/YOUR_USERNAME/.claude-monitor/**)
-Write(/Users/YOUR_USERNAME/.claude-monitor/**)
+Read(/Users/YOUR_USERNAME/.claude-hud/**)
+Write(/Users/YOUR_USERNAME/.claude-hud/**)
 ```
 
 Replace `YOUR_USERNAME` with your actual username. For example:
-- macOS/Linux: `/Users/nthmost/.claude-monitor/**` or `/home/username/.claude-monitor/**`
-- Windows: `C:/Users/username/.claude-monitor/**`
+- macOS/Linux: `/Users/nthmost/.claude-hud/**` or `/home/username/.claude-hud/**`
+- Windows: `C:/Users/username/.claude-hud/**`
 
 **Why this is required:**
 - Without these permissions in `.clauderc`, Claude Code will prompt for permission every time it tries to update task status
@@ -34,8 +34,8 @@ Write(/path/to/your/project/**)
 Edit(/path/to/your/project/**)
 
 # Claude monitor status updates - REQUIRED
-Read(/Users/nthmost/.claude-monitor/**)
-Write(/Users/nthmost/.claude-monitor/**)
+Read(/Users/nthmost/.claude-hud/**)
+Write(/Users/nthmost/.claude-hud/**)
 
 # Git operations
 Bash(git:*)
@@ -52,10 +52,10 @@ After configuring `.clauderc`, add the following section to your project's `CLAU
 When working on long-running or multi-step tasks in this project, create a task status file for monitoring:
 
 ### Status File Location
-- **Location:** `~/.claude-monitor/<project_name>.json` (or multiple files for parallel tasks)
+- **Location:** `~/.claude-hud/<project_name>.json` (or multiple files for parallel tasks)
 - **Purpose:** Allows external monitoring of Claude Code progress
-- **Monitored by:** The `claude-monitor` tool (https://github.com/nthmost/claude-monitor)
-- **Note:** All projects deposit breadcrumbs in `~/.claude-monitor/` using project-specific filenames
+- **Monitored by:** The `claude-hud` tool (https://github.com/nthmost/claude-hud)
+- **Note:** All projects deposit breadcrumbs in `~/.claude-hud/` using project-specific filenames
 - **Multiple Tasks:** Projects can create multiple JSON files (e.g., `project_task1.json`, `project_task2.json`) to track parallel operations
 
 ### When to Create Status Files
@@ -73,7 +73,7 @@ When Claude Code spawns multiple sub-agents or parallelizes work:
 ```python
 # Main task
 Write(
-    file_path="~/.claude-monitor/<project_name>_main.json",
+    file_path="~/.claude-hud/<project_name>_main.json",
     content=json.dumps({
         "task_name": "Orchestrating parallel build",
         "status": "in_progress",
@@ -84,7 +84,7 @@ Write(
 
 # Sub-agent 1
 Write(
-    file_path="~/.claude-monitor/<project_name>_frontend.json",
+    file_path="~/.claude-hud/<project_name>_frontend.json",
     content=json.dumps({
         "task_name": "Building frontend",
         "status": "in_progress",
@@ -95,7 +95,7 @@ Write(
 
 # Sub-agent 2
 Write(
-    file_path="~/.claude-monitor/<project_name>_backend.json",
+    file_path="~/.claude-hud/<project_name>_backend.json",
     content=json.dumps({
         "task_name": "Building backend",
         "status": "in_progress",
@@ -153,7 +153,7 @@ Write(
 # Use the Write tool with file_path and JSON content
 # Example:
 Write(
-    file_path="/Users/username/.claude-monitor/<project_name>.json",
+    file_path="/Users/username/.claude-hud/<project_name>.json",
     content=json.dumps({
         "task_name": "Training Wakeword Model",
         "status": "in_progress",
@@ -214,7 +214,7 @@ This avoids permission prompts and is the correct tool for file operations.
 ### Cleanup
 - Keep the status file until the task is truly finished
 - Status files older than 24 hours are ignored by the monitor
-- You can delete status files from `~/.claude-monitor/` after task completion if desired
+- You can delete status files from `~/.claude-hud/` after task completion if desired
 ```
 
 ## Python Helper Functions
@@ -233,7 +233,7 @@ def update_task_status(
     current_step: str = None,
     message: str = None,
     needs_attention: bool = False,
-    status_file: Path = Path.home() / '.claude-monitor' / '<project_name>.json'
+    status_file: Path = Path.home() / '.claude-hud' / '<project_name>.json'
 ):
     """
     Update Claude task monitoring status file.
@@ -245,7 +245,7 @@ def update_task_status(
         current_step: Optional description of current step
         message: Optional additional context
         needs_attention: Set True if user action required
-        status_file: Path to status file (default: ~/.claude-monitor/<project_name>.json)
+        status_file: Path to status file (default: ~/.claude-hud/<project_name>.json)
     """
     # Ensure directory exists
     status_file.parent.mkdir(parents=True, exist_ok=True)

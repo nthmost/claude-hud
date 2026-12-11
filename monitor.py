@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Claude Task Monitor - General-purpose monitor for Claude Code task status across projects
+Claude HUD - General-purpose monitor for Claude Code task status across projects
 
 Watches for JSON breadcrumb files dropped by Claude Code sessions and displays
 their status in a live-updating terminal interface.
@@ -289,7 +289,7 @@ def create_summary_panel(monitor: ClaudeMonitor) -> Panel:
     if needs_attention > 0:
         summary_text += f"[red bold]⚠️  Needs Attention:[/red bold] {needs_attention}"
 
-    return Panel(summary_text, title="📊 Claude Task Monitor", border_style="cyan bold", expand=True)
+    return Panel(summary_text, title="📊 Claude HUD", border_style="cyan bold", expand=True)
 
 
 def format_time_ago(age_seconds: Optional[float]) -> str:
@@ -547,8 +547,8 @@ def main():
     parser.add_argument(
         '--watch',
         nargs='+',
-        default=['~/.claude-monitor'],
-        help='Directories to watch for task breadcrumbs (default: ~/.claude-monitor)'
+        default=['~/.claude-hud'],
+        help='Directories to watch for task breadcrumbs (default: ~/.claude-hud)'
     )
     parser.add_argument(
         '--interval',
@@ -580,7 +580,7 @@ def main():
 
     # Only show startup info in debug mode
     if args.debug:
-        console.print("[cyan]🔍 Claude Task Monitor[/cyan]\n")
+        console.print("[cyan]🔍 Claude HUD[/cyan]\n")
         console.print(f"[dim]Watching: {', '.join(str(p) for p in watch_paths)}[/dim]")
         console.print(f"[dim]Looking for: {args.breadcrumb}[/dim]")
         console.print(f"[dim]Display size: {args.size}[/dim]\n")

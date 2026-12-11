@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Demo script showing how to integrate with Claude Task Monitor
+Demo script showing how to integrate with Claude HUD
 
 This simulates a long-running task that updates its status periodically.
 Run this while the monitor is running to see it in action.
@@ -179,7 +179,7 @@ def demo_blocked_task():
 
 def main():
     print("=" * 60)
-    print("Claude Task Monitor - Demo")
+    print("Claude HUD - Demo")
     print("=" * 60)
     print("\nThis script will simulate various task scenarios.")
     print("Start the monitor in another terminal to see the updates:")
@@ -197,7 +197,7 @@ def main():
         print("Demo complete!")
         print("=" * 60)
         print("\nThe status file will remain until deleted.")
-        print("Delete it with: rm ~/.claude-monitor/demo.json")
+        print("Delete it with: rm ~/.claude-hud/demo.json")
 
     except KeyboardInterrupt:
         print("\n\nDemo stopped.")

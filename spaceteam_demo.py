@@ -3,7 +3,7 @@
 🚀 SPACETEAM DEMO 🚀
 Based on the chaotic cooperative mobile game Spaceteam!
 
-Run this from anywhere - it will create status files in ~/.claude-monitor/
+Run this from anywhere - it will create status files in ~/.claude-hud/
 """
 import json
 import time
@@ -12,7 +12,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 from threading import Thread
 
-MONITOR_DIR = Path.home() / '.claude-monitor'
+MONITOR_DIR = Path.home() / '.claude-hud'
 MONITOR_DIR.mkdir(parents=True, exist_ok=True)
 
 # ACTUAL SPACETEAM-STYLE TECHNOBABBLE

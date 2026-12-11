@@ -1,6 +1,6 @@
 #!/bin/bash
-# Claude Monitor - Wrapper script for easy PATH installation
-# Install: ln -s ~/projects/git/claude-monitor/claude-monitor /usr/local/bin/claude-monitor
+# Claude HUD - Wrapper script for easy PATH installation
+# Install: ln -s ~/projects/git/claude-hud/claude-hud /usr/local/bin/claude-hud
 
 # Resolve the directory this script lives in (works via symlink too)
 MONITOR_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}" 2>/dev/null || echo "${BASH_SOURCE[0]}")")" && pwd)"

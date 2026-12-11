@@ -1,4 +1,4 @@
-# Claude Task Monitor - Quick Start
+# Claude HUD - Quick Start
 
 Get up and running in 60 seconds!
 
@@ -18,9 +18,9 @@ Open **two terminal windows**.
 
 You should see:
 ```
-🔍 Claude Task Monitor
+🔍 Claude HUD
 
-Watching: ~/.claude-monitor
+Watching: ~/.claude-hud
 Looking for: *.json
 Update interval: 2.0s
 
@@ -40,9 +40,9 @@ Watch Terminal 1 - you should see the task appear, progress through stages, and 
 Try it manually:
 
 ```bash
-mkdir -p ~/.claude-monitor
+mkdir -p ~/.claude-hud
 
-cat > ~/.claude-monitor/my_test.json << 'EOF'
+cat > ~/.claude-hud/my_test.json << 'EOF'
 {
   "task_name": "My First Monitored Task",
   "status": "in_progress",
@@ -61,8 +61,8 @@ The monitor (if running) will automatically pick it up!
 
 ```ini
 # Claude monitor status updates - REQUIRED
-Read(/Users/YOUR_USERNAME/.claude-monitor/**)
-Write(/Users/YOUR_USERNAME/.claude-monitor/**)
+Read(/Users/YOUR_USERNAME/.claude-hud/**)
+Write(/Users/YOUR_USERNAME/.claude-hud/**)
 ```
 
 Replace `YOUR_USERNAME` with your actual username. This prevents Claude Code from asking for permissions repeatedly.
@@ -72,9 +72,9 @@ Then add to your project's `CLAUDE.md`:
 ```markdown
 ## Task Status Reporting
 
-When working on multi-step tasks, create status files in `~/.claude-monitor/<project_name>.json`:
+When working on multi-step tasks, create status files in `~/.claude-hud/<project_name>.json`:
 
-Location: `~/.claude-monitor/<project_name>.json`
+Location: `~/.claude-hud/<project_name>.json`
 
 ```json
 {
@@ -101,16 +101,16 @@ Keep the monitor running in a dedicated terminal:
 ./run_monitor.sh
 
 # Option 2: tmux session (recommended)
-tmux new -s claude-monitor
+tmux new -s claude-hud
 ./run_monitor.sh
 # Detach: Ctrl+B, then D
-# Reattach: tmux attach -t claude-monitor
+# Reattach: tmux attach -t claude-hud
 
 # Option 3: screen session
-screen -S claude-monitor
+screen -S claude-hud
 ./run_monitor.sh
 # Detach: Ctrl+A, then D
-# Reattach: screen -r claude-monitor
+# Reattach: screen -r claude-hud
 ```
 
 ## Common Use Cases
@@ -136,7 +136,7 @@ Pick the mode that fits your screen:
 ### Watching Additional Directories
 
 ```bash
-./run_monitor.sh --watch ~/.claude-monitor ~/custom-monitor
+./run_monitor.sh --watch ~/.claude-hud ~/custom-monitor
 ```
 
 ### Slower Updates (Less CPU)
@@ -161,7 +161,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 def update_task_status(task_name, status, progress_percent=None, message=None,
-                      status_file=Path.home() / '.claude-monitor' / 'my_project.json'):
+                      status_file=Path.home() / '.claude-hud' / 'my_project.json'):
     status_file.parent.mkdir(parents=True, exist_ok=True)
 
     data = {
@@ -184,9 +184,9 @@ update_task_status("Training Model", "in_progress", progress_percent=45)
 ## Troubleshooting
 
 ### "No active tasks"
-- Check that status files exist in `~/.claude-monitor/`
+- Check that status files exist in `~/.claude-hud/`
 - Verify `updated_at` is recent (within 24 hours)
-- Confirm JSON is valid: `python3 -m json.tool < ~/.claude-monitor/project.json`
+- Confirm JSON is valid: `python3 -m json.tool < ~/.claude-hud/project.json`
 
 ### Tasks not updating
 - Make sure files are being written (check modification time with `ls -la`)
@@ -207,7 +207,7 @@ update_task_status("Training Model", "in_progress", progress_percent=45)
 
 1. **Create an alias** in `~/.zshrc` or `~/.bashrc`:
    ```bash
-   alias claude-monitor='./run_monitor.sh'
+   alias claude-hud='./run_monitor.sh'
    ```
 
 2. **Use tmux/screen** for persistent monitoring across SSH sessions

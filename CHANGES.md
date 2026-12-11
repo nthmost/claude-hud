@@ -3,7 +3,7 @@
 ## What Changed
 
 **Before:** Monitor recursively searched project directories for `.claude_task.json` files
-**After:** Monitor watches a single centralized directory `~/.claude-monitor/` for `*.json` files
+**After:** Monitor watches a single centralized directory `~/.claude-hud/` for `*.json` files
 
 ## Why This Is Better
 
@@ -24,7 +24,7 @@
 
 **New:**
 ```bash
-./run_monitor.sh  # Automatically watches ~/.claude-monitor/
+./run_monitor.sh  # Automatically watches ~/.claude-hud/
 ```
 
 ### For Projects
@@ -36,7 +36,7 @@ Create `.claude_task.json` in project root
 
 **New CLAUDE.md instruction:**
 ```markdown
-Create `~/.claude-monitor/<project_name>.json`
+Create `~/.claude-hud/<project_name>.json`
 ```
 
 **Old Python helper:**
@@ -63,11 +63,11 @@ status_file.parent.mkdir(parents=True, exist_ok=True)
 
 ## Created
 
-- ✅ `~/.claude-monitor/` directory
+- ✅ `~/.claude-hud/` directory
 
 ## Benefits Summary
 
 - **No configuration needed** - Just run `./run_monitor.sh`
 - **Scales better** - Can monitor 100+ projects without performance issues
 - **Cleaner** - Project directories stay clean, all breadcrumbs in one place
-- **Discoverable** - Easy to see all active tasks: `ls ~/.claude-monitor/`
+- **Discoverable** - Easy to see all active tasks: `ls ~/.claude-hud/`

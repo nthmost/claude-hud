@@ -1,4 +1,4 @@
-# Claude Task Monitor
+# Claude HUD
 
 A live terminal dashboard that shows what Claude Code is working on across all your projects. Watch long-running tasks, training jobs, builds, and migrations in real-time.
 
@@ -36,12 +36,12 @@ A live terminal dashboard that shows what Claude Code is working on across all y
 1. **FIRST:** Add permissions to your project's `.clauderc` file:
    ```ini
    # Claude monitor status updates - REQUIRED
-   Read(/Users/YOUR_USERNAME/.claude-monitor/**)
-   Write(/Users/YOUR_USERNAME/.claude-monitor/**)
+   Read(/Users/YOUR_USERNAME/.claude-hud/**)
+   Write(/Users/YOUR_USERNAME/.claude-hud/**)
    ```
    Replace `YOUR_USERNAME` with your actual username. **This prevents Claude Code from asking for permissions repeatedly.**
 
-2. **Run Claude Code inside this `claude-monitor` directory**
+2. **Run Claude Code inside this `claude-hud` directory**
 3. **Tell Claude:** *"Add task monitoring to my project at ~/projects/my-awesome-project"*
 4. **Claude will automatically** edit that project's `CLAUDE.md` file with monitoring instructions
 5. **Next time Claude works there**, you'll see live task updates in this monitor!
@@ -56,11 +56,11 @@ Want to see what this looks like before setting up?
 
 ```bash
 # Terminal 1: Start the monitor
-cd /path/to/claude-monitor
+cd /path/to/claude-hud
 ./run_monitor.sh
 
 # Terminal 2: Run the demo
-cd /path/to/claude-monitor
+cd /path/to/claude-hud
 ./run_demo.sh
 ```
 
@@ -92,7 +92,7 @@ python3 spaceteam_demo.py
 
 1. **Clone or navigate to the repository:**
    ```bash
-   cd /path/to/claude-monitor
+   cd /path/to/claude-hud
    ```
 
 2. **Install dependencies:**
@@ -120,7 +120,7 @@ python3 spaceteam_demo.py
 Add to `~/.zshrc` or `~/.bashrc` (adjust path to your installation):
 
 ```bash
-alias claude-monitor='/path/to/claude-monitor/run_monitor.sh'
+alias claude-hud='/path/to/claude-hud/run_monitor.sh'
 ```
 
 Then reload your shell:
@@ -130,17 +130,17 @@ source ~/.zshrc  # or source ~/.bashrc
 
 Now you can just run:
 ```bash
-claude-monitor
+claude-hud
 ```
 
 ## Usage
 
 ### Basic Usage
 
-Monitor the default status file directory (`~/.claude-monitor`):
+Monitor the default status file directory (`~/.claude-hud`):
 
 ```bash
-python3 /path/to/claude-monitor/monitor.py
+python3 /path/to/claude-hud/monitor.py
 ```
 
 ### Custom Watch Paths
@@ -148,7 +148,7 @@ python3 /path/to/claude-monitor/monitor.py
 Monitor additional status file directories:
 
 ```bash
-python3 /path/to/claude-monitor/monitor.py --watch ~/.claude-monitor ~/custom-monitor
+python3 /path/to/claude-hud/monitor.py --watch ~/.claude-hud ~/custom-monitor
 ```
 
 ### Adjust Update Interval
@@ -156,7 +156,7 @@ python3 /path/to/claude-monitor/monitor.py --watch ~/.claude-monitor ~/custom-mo
 Change refresh rate (default: 2 seconds):
 
 ```bash
-python3 /path/to/claude-monitor/monitor.py --interval 5.0
+python3 /path/to/claude-hud/monitor.py --interval 5.0
 ```
 
 ### Custom Breadcrumb Filename
@@ -164,7 +164,7 @@ python3 /path/to/claude-monitor/monitor.py --interval 5.0
 Use a different status filename:
 
 ```bash
-python3 /path/to/claude-monitor/monitor.py --breadcrumb .my_task_status.json
+python3 /path/to/claude-hud/monitor.py --breadcrumb .my_task_status.json
 ```
 
 ### Choose Display Size
@@ -173,16 +173,16 @@ The monitor supports 4 display sizes to fit different screen sizes:
 
 ```bash
 # Tiny mode (default) - compact with progress bar, good for small screens
-python3 /path/to/claude-monitor/monitor.py --size tiny
+python3 /path/to/claude-hud/monitor.py --size tiny
 
 # Small mode - clean columns without progress bar
-python3 /path/to/claude-monitor/monitor.py --size small
+python3 /path/to/claude-hud/monitor.py --size small
 
 # Medium mode - separate step and message columns
-python3 /path/to/claude-monitor/monitor.py --size medium
+python3 /path/to/claude-hud/monitor.py --size medium
 
 # Large mode - all fields including progress percentage
-python3 /path/to/claude-monitor/monitor.py --size large
+python3 /path/to/claude-hud/monitor.py --size large
 ```
 
 **Display Mode Comparison:**
@@ -197,7 +197,7 @@ python3 /path/to/claude-monitor/monitor.py --size large
 
 **If you're using Claude Code:**
 
-1. Open Claude Code in this `claude-monitor` directory
+1. Open Claude Code in this `claude-hud` directory
 2. Say: *"Add task monitoring to ~/projects/my-project"*
 3. Claude will edit `~/projects/my-project/CLAUDE.md` with the monitoring instructions
 4. Done! Next time Claude works there, you'll see live updates
@@ -214,11 +214,11 @@ python3 /path/to/claude-monitor/monitor.py --size large
 
 ```ini
 # Claude monitor status updates - REQUIRED
-Read(/Users/YOUR_USERNAME/.claude-monitor/**)
-Write(/Users/YOUR_USERNAME/.claude-monitor/**)
+Read(/Users/YOUR_USERNAME/.claude-hud/**)
+Write(/Users/YOUR_USERNAME/.claude-hud/**)
 ```
 
-Replace `YOUR_USERNAME` with your actual username (e.g., `/Users/nthmost/.claude-monitor/**`).
+Replace `YOUR_USERNAME` with your actual username (e.g., `/Users/nthmost/.claude-hud/**`).
 
 #### Step 2: Update Your Project's CLAUDE.md
 
@@ -231,14 +231,14 @@ Quick snippet of what to add to CLAUDE.md:
 ```markdown
 ## Task Status Reporting
 
-When working on multi-step tasks, create status files in `~/.claude-monitor/` for monitoring.
+When working on multi-step tasks, create status files in `~/.claude-hud/` for monitoring.
 
-**Status file location:** `~/.claude-monitor/<project_name>.json`
+**Status file location:** `~/.claude-hud/<project_name>.json`
 
 **For Claude Code:** Use the Write tool directly (not Bash):
 
 Write(
-    file_path="/Users/username/.claude-monitor/<project_name>.json",
+    file_path="/Users/username/.claude-hud/<project_name>.json",
     content=json.dumps({
         "task_name": "Task description",
         "status": "in_progress",
@@ -251,7 +251,7 @@ Write(
 
 #### Step 3: Create Status Files
 
-When working on tasks, create/update status files in `~/.claude-monitor/`:
+When working on tasks, create/update status files in `~/.claude-hud/`:
 
 **Example: Starting a task**
 ```json
@@ -307,7 +307,7 @@ When working on tasks, create/update status files in `~/.claude-monitor/`:
 Projects can create multiple JSON files to track parallel operations:
 
 ```bash
-~/.claude-monitor/
+~/.claude-hud/
 ├── myproject_main.json       # Main orchestration task
 ├── myproject_frontend.json   # Frontend build
 ├── myproject_backend.json    # Backend build
@@ -336,7 +336,7 @@ def update_task_status(
     current_step: str = None,
     message: str = None,
     needs_attention: bool = False,
-    status_file: Path = Path.home() / '.claude-monitor' / '<project_name>.json'
+    status_file: Path = Path.home() / '.claude-hud' / '<project_name>.json'
 ):
     """Update Claude task monitoring status file."""
     data = {
@@ -449,11 +449,11 @@ Keep the monitor open in a dedicated terminal:
 
 ```bash
 # In a terminal window:
-python3 /path/to/claude-monitor/monitor.py
+python3 /path/to/claude-hud/monitor.py
 
 # Or with tmux/screen:
-tmux new -s claude-monitor
-python3 /path/to/claude-monitor/monitor.py
+tmux new -s claude-hud
+python3 /path/to/claude-hud/monitor.py
 ```
 
 ### Filtering by Project
@@ -461,16 +461,16 @@ python3 /path/to/claude-monitor/monitor.py
 Watch only specific projects:
 
 ```bash
-python3 /path/to/claude-monitor/monitor.py --watch ~/projects/git/home_assistant_AI_integration
+python3 /path/to/claude-hud/monitor.py --watch ~/projects/git/home_assistant_AI_integration
 ```
 
 ### Troubleshooting
 
 **No tasks showing up?**
-- Check that status files exist in `~/.claude-monitor/`
+- Check that status files exist in `~/.claude-hud/`
 - Verify the `updated_at` timestamp is within the last 24 hours
-- Make sure the JSON is valid (use `python3 -m json.tool < ~/.claude-monitor/project.json`)
-- Ensure the watch path includes `~/.claude-monitor` (default)
+- Make sure the JSON is valid (use `python3 -m json.tool < ~/.claude-hud/project.json`)
+- Ensure the watch path includes `~/.claude-hud` (default)
 
 **Tasks not updating?**
 - Ensure the status file is being written regularly
@@ -484,7 +484,7 @@ python3 /path/to/claude-monitor/monitor.py --watch ~/projects/git/home_assistant
 ## Architecture
 
 ```
-/path/to/claude-monitor/
+/path/to/claude-hud/
 ├── monitor.py                    # Main monitoring script
 ├── README.md                     # This file
 └── CLAUDE_MD_TEMPLATE.md         # Template for project CLAUDE.md files
@@ -492,7 +492,7 @@ python3 /path/to/claude-monitor/monitor.py --watch ~/projects/git/home_assistant
 Your projects:
 ~/projects/my-project/
 ├── CLAUDE.md                     # Includes task monitoring instructions
-~/.claude-monitor/
+~/.claude-hud/
 ├── project_name.json              # Status file (created by Claude or scripts)
 └── ...
 ```
